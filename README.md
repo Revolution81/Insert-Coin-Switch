@@ -10,7 +10,7 @@
 </p>
 
 > [!WARNING]
-> **Phase 6 of 6 (v0.6.0): the whole planned wallet.** It makes, restores,
+> **v0.7.10: the whole planned wallet.** It makes, restores,
 > locks and unlocks a wallet, receives, goes online over Wi-Fi to an
 > Electrum server (balance, history, coins), sends with a daily online cap,
 > bumps or cancels payments (RBF), signs Sparrow's PSBTs from the SD card,
@@ -18,6 +18,16 @@
 > countdown and the game PIN with COIN INVADERS. Not
 > tried on a real Switch yet, and not reviewed by anyone outside the project.
 > Use signet or testnet.
+
+## Screenshots
+
+From the PC simulator (`tools/screenshots.py` in the core), a signet test wallet. On the Switch it's the same picture at 1280x720.
+
+<table>
+<tr><td align="center"><img src="docs/screenshots/1-title.png" width="260" alt="Title"><br><sub>Title</sub></td><td align="center"><img src="docs/screenshots/2-pin.png" width="260" alt="Unlock: the PIN"><br><sub>Unlock: the PIN</sub></td><td align="center"><img src="docs/screenshots/3-home.png" width="260" alt="Home, synced"><br><sub>Home, synced</sub></td></tr>
+<tr><td align="center"><img src="docs/screenshots/4-receive.png" width="260" alt="Receive"><br><sub>Receive</sub></td><td align="center"><img src="docs/screenshots/5-history.png" width="260" alt="History"><br><sub>History</sub></td><td align="center"><img src="docs/screenshots/6-confirm-send.png" width="260" alt="The signer's CONFIRM SEND"><br><sub>The signer's CONFIRM SEND</sub></td></tr>
+<tr><td align="center"><img src="docs/screenshots/7-setup.png" width="260" alt="SETUP"><br><sub>SETUP</sub></td><td align="center"><img src="docs/screenshots/8-coin-invaders.png" width="260" alt="COIN INVADERS (game PIN)"><br><sub>COIN INVADERS (game PIN)</sub></td></tr>
+</table>
 
 ## What's in it
 
