@@ -237,7 +237,7 @@ leaves the app. When the panel is up, the screens move their messages
 
 Needs devkitPro (devkitA64, libnx, switch-tools). The code both editions
 share is the `engine/` submodule
-([Insert-Coin-Consoles](https://github.com/Revolution81/Insert-Coin-Consoles)):
+([Insert-Coin-Modern](https://github.com/Revolution81/Insert-Coin-Modern)):
 
     git clone --recursive https://github.com/Revolution81/Insert-Coin-Switch
     cd Insert-Coin-Switch

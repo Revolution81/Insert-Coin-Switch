@@ -1,7 +1,7 @@
 # Insert Coin - Switch edition.
 #   make            build/InsertCoin.nro   (needs devkitPro: devkitA64, libnx, switch-tools)
 #   make nfcprobe   build/nfcprobe.nro: a test of the NFC reader with Coinkite cards (tools/nfcprobe)
-# The shared code is the engine/ submodule (Insert-Coin-Consoles):
+# The shared code is the engine/ submodule (Insert-Coin-Modern):
 #   git clone --recursive ...   or   git submodule update --init
 IC        := engine
 include $(IC)/common.mk
