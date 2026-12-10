@@ -1,5 +1,6 @@
 # Insert Coin - Switch edition.
 #   make            build/InsertCoin.nro   (needs devkitPro: devkitA64, libnx, switch-tools)
+#   make nfcprobe   build/nfcprobe.nro: a test of the NFC reader with Coinkite cards (tools/nfcprobe)
 # The shared code is the engine/ submodule (Insert-Coin-Consoles):
 #   git clone --recursive ...   or   git submodule update --init
 IC        := engine
@@ -36,7 +37,19 @@ $(OUT)/InsertCoin.nacp: $(IC)/src/version.h
 $(OUT)/InsertCoin.nro: $(OUT)/InsertCoin.elf $(OUT)/InsertCoin.nacp icon.jpg
 	$(TOOLS)/elf2nro $< $@ --icon=icon.jpg --nacp=$(OUT)/InsertCoin.nacp
 
+# A one-off test app, not part of the wallet: does the Switch's NFC
+# pass-through reach a Coinkite card? (tools/nfcprobe/main.c)
+nfcprobe: $(OUT)/nfcprobe.nro
+$(OUT)/nfcprobe.elf: tools/nfcprobe/main.c
+	@mkdir -p $(OUT)
+	$(A64)gcc -g -O2 $(ARCH) -Wall -D__SWITCH__ -I$(LIBNX)/include -specs=$(LIBNX)/switch.specs -o $@ $< -L$(LIBNX)/lib -lnx
+$(OUT)/nfcprobe.nacp:
+	@mkdir -p $(OUT)
+	$(TOOLS)/nacptool --create "Insert Coin NFC probe" "$(APP_AUTHOR)" "$(APP_VERSION)" $@
+$(OUT)/nfcprobe.nro: $(OUT)/nfcprobe.elf $(OUT)/nfcprobe.nacp icon.jpg
+	$(TOOLS)/elf2nro $< $@ --icon=icon.jpg --nacp=$(OUT)/nfcprobe.nacp
+
 clean:
 	rm -rf $(OUT)
 
-.PHONY: all clean
+.PHONY: all clean nfcprobe
