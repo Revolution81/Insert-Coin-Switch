@@ -146,19 +146,39 @@ int main(void)
     out("Read only: nothing is written to the card.\n\n");
 
     rc = nfcInitialize(NfcServiceType_User);
-    if (R_FAILED(rc)) out("nfcInitialize failed: 0x%X\n", rc);
-    else rc = nfcListDevices(&ndev, dev, 4);
+    if (R_FAILED(rc)) {
+        out("nfcInitialize failed: 0x%X\n", rc);
+    } else {
+        bool on = true;
+        Result er = nfcIsNfcEnabled(&on);
+        out("NFC switched on: %s\n", R_FAILED(er) ? "unknown" : on ? "yes" : "NO");
+        if (R_SUCCEEDED(er) && !on)
+            out("  NFC is off. Airplane mode turns it off: turn airplane mode\n"
+                "  off (System Settings, or hold HOME), then start this again.\n");
+        /* the controller can take a moment to register its reader: ask for
+         * up to 3 seconds before giving up */
+        for (int i = 0; i < 30; i++) {
+            rc = nfcListDevices(&ndev, dev, 4);
+            if (R_SUCCEEDED(rc) && ndev > 0) break;
+            svcSleepThread(100000000ULL);
+        }
+    }
     if (R_SUCCEEDED(rc) && ndev > 0) {
         u32 npad = 0;
         nfcGetNpadId(&dev[0], &npad);
-        out("NFC reader found (%d; using controller %u).\n", ndev, npad);
+        out("NFC reader found (%d; controller %u%s).\n", ndev, npad, npad == 0x20 ? ": the console itself" : "");
         rc = nfcStartDetection(&dev[0], NfcProtocol_All);
-        if (R_FAILED(rc)) out("StartDetection failed: 0x%X\n", rc);
-        else out("\nHold the card flat on the right Joy-Con's stick\n(or the Pro Controller's logo) and keep it still.\n\n");
+        if (R_FAILED(rc)) out("StartDetection failed: 0x%X (error %u)\n", rc, R_DESCRIPTION(rc));
+        else out("\nHold the card flat over the right stick (Switch Lite: the\nright stick itself; Joy-Con: its stick; Pro Controller: the logo)\nand keep it still.\n\n");
     } else if (R_SUCCEEDED(rc)) {
-        out("No NFC reader: attach the right Joy-Con or use a Pro Controller,\nthen start again.\n");
+        out("No NFC reader: on a Switch, attach the right Joy-Con or use a\nPro Controller, then start again.\n");
     } else {
-        out("ListDevices failed: 0x%X\n", rc);
+        out("ListDevices failed: 0x%X (module %u, error %u)\n", rc, R_MODULE(rc), R_DESCRIPTION(rc));
+        if (R_MODULE(rc) == 127 && R_DESCRIPTION(rc) == 80)
+            out("  Error 80 means NFC is turned off: check airplane mode.\n");
+        out("  If you started the Homebrew Menu from the Album, start it from\n"
+            "  a game instead (hold R while launching a game): from the Album\n"
+            "  homebrew may not be allowed to use NFC.\n");
     }
     out("+ to quit.\n");
 
